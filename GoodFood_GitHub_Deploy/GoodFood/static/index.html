@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#17211d" />
+  <title>GoodFood — ผู้ช่วยวิเคราะห์สูตรอาหาร</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✳</div><div><strong>GoodFood</strong><small>SMART KITCHEN STUDIO</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-tab="chat"><span>◌</span> แชตผู้ช่วย</button>
+        <button class="nav-btn" data-tab="taste"><span>◉</span> วิเคราะห์รสชาติ</button>
+        <button class="nav-btn" data-tab="video"><span>▷</span> วิเคราะห์จากวิดีโอ</button>
+        <button class="nav-btn" data-tab="equipment"><span>▱</span> วัดความจุอุปกรณ์</button>
+        <button class="nav-btn" data-tab="recipes"><span>▤</span> คลังสูตรอาหาร</button>
+        <button class="nav-btn" data-tab="history"><span>◷</span> ประวัติการวิเคราะห์</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><div class="status-line"><span class="status-dot" id="apiDot"></span><b id="apiStatus">กำลังตรวจสอบ API</b></div><small id="modelStatus">กำลังเชื่อมต่อเซิร์ฟเวอร์…</small></div>
+        <div class="side-foot">ข้อมูลสูตรเก็บในฐานข้อมูลภายในเครื่อง<br>API key ไม่ถูกส่งไปยังหน้าเว็บ</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div><span class="eyebrow">YOUR AI KITCHEN PARTNER</span><h1 id="pageTitle">คุยกับผู้ช่วยของคุณ</h1></div><div class="topbar-right"><span class="secure-pill">⌑ PRIVATE WORKSPACE</span><div class="avatar">GF</div></div></header>
+
+      <section class="page active" id="page-chat">
+        <div class="hero compact"><div><div class="hero-kicker">HELLO, CHEF</div><h2>วันนี้อยากทดลอง<br><em>รสชาติแบบไหน?</em></h2><p>ถามเรื่องสูตรอาหาร ปรับสมดุลรสชาติ หรือค้นหาสูตรที่คุณบันทึกไว้ได้เลย</p></div><div class="hero-illustration"><div class="plate">✳</div><span class="spark s1">✦</span><span class="spark s2">✧</span></div></div>
+        <div class="chat-card"><div class="chat-head"><div class="bot-icon">✳</div><div><b>GoodFood Assistant</b><small>พร้อมช่วยคิดไปกับคุณ</small></div><span class="online"><i></i> ONLINE</span></div><div class="chat-messages" id="chatMessages"><div class="message bot"><div class="message-avatar">✳</div><div class="bubble">สวัสดีครับ! ผมช่วยวิเคราะห์รสชาติจากสูตรอาหาร แนะนำการปรับรส และตอบคำถามจากคลังสูตรที่คุณบันทึกไว้ได้ครับ 🍋</div></div></div><form class="chat-compose" id="chatForm"><input id="chatInput" placeholder="พิมพ์คำถามเกี่ยวกับอาหารของคุณ…" autocomplete="off" required/><button class="send-btn" type="submit" aria-label="ส่งข้อความ">➤</button></form></div>
+        <div class="suggestions"><button data-prompt="ช่วยแนะนำวิธีปรับสมดุลรสเปรี้ยวและหวานในน้ำยำ" >ปรับสมดุลรสชาติ <span>↗</span></button><button data-prompt="ถ้าต้องการทำสูตรเดิมให้ได้ 4 ที่ ควรคำนวณวัตถุดิบอย่างไร" >เพิ่มจำนวนเสิร์ฟ <span>↗</span></button><button data-prompt="ควรบันทึกข้อมูลอะไรบ้างเพื่อให้วิเคราะห์สูตรได้แม่นยำขึ้น" >เคล็ดลับการบันทึกสูตร <span>↗</span></button></div>
+      </section>
+
+      <section class="page" id="page-taste">
+        <div class="section-intro"><div class="feature-icon orange">◉</div><div><h2>วิเคราะห์รสชาติจากสูตร</h2><p>ใส่วัตถุดิบและปริมาณ เพื่อประเมินรสชาติ จุดเด่น และวิธีปรับสูตร</p></div></div>
+        <div class="form-panel"><form id="tasteForm"><label>วัตถุดิบและปริมาณ <span class="required">*</span></label><textarea name="ingredients" rows="6" placeholder="ตัวอย่าง&#10;น้ำปลา 2 ช้อนโต๊ะ&#10;น้ำมะนาว 3 ช้อนโต๊ะ&#10;น้ำตาลปี๊บ 1 ช้อนโต๊ะ&#10;พริกขี้หนู 5 เม็ด" required></textarea><div class="two-col"><div><label>วิธีทำ</label><textarea name="method" rows="3" placeholder="เช่น ผสมทุกอย่างให้เข้ากัน ชิมและปรับรส"></textarea></div><div><label>รสชาติที่ต้องการ</label><textarea name="target" rows="3" placeholder="เช่น เปรี้ยวนำ หวานตาม เค็มพอดี"></textarea></div></div><label>จำนวนที่ทำ / จำนวนเสิร์ฟ</label><input name="servings" placeholder="เช่น 2 ที่ หรือ 500 มล."/><button class="primary-btn" type="submit">✦ วิเคราะห์รสชาติ <span>→</span></button></form></div>
+        <div id="tasteResult" class="result-wrap hidden"></div>
+      </section>
+
+      <section class="page" id="page-video">
+        <div class="section-intro"><div class="feature-icon purple">▷</div><div><h2>ถอดสูตรจากคลิปวิดีโอ</h2><p>ระบบจะสุ่มอ่านภาพหลายช่วงจากคลิป เพื่อสรุปวัตถุดิบและขั้นตอนที่มองเห็น</p></div></div>
+        <div class="form-panel"><form id="videoForm"><label>เลือกวิดีโอ <span class="required">*</span></label><label class="upload-box" for="videoFile"><div class="upload-symbol">⇧</div><b>คลิกเพื่อเลือกวิดีโอ</b><span>รองรับ MP4, MOV, WEBM หรือ MKV · ไม่เกิน 70 MB</span><input id="videoFile" name="file" type="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska" required hidden/></label><div id="videoFileName" class="file-name"></div><label>รายละเอียดเพิ่มเติม (ถ้ามี)</label><textarea name="context" rows="3" placeholder="เช่น ต้องการถอดสูตรน้ำซอสในช่วงท้ายคลิป หรือคลิปมีเสียงบรรยายส่วนผสม"></textarea><div class="notice info"><b>ข้อควรรู้</b><span>ระบบตรวจจากเฟรมตัวอย่าง ไม่ได้ดูทุกวินาที และอาจไม่เห็นวัตถุดิบหรือปริมาณที่อยู่นอกภาพ ผลลัพธ์จะแยกข้อมูลที่มองเห็นกับข้อมูลที่ไม่แน่ใจ</span></div><button class="primary-btn" type="submit">▷ วิเคราะห์คลิป <span>→</span></button></form></div>
+        <div id="videoResult" class="result-wrap hidden"></div>
+      </section>
+
+      <section class="page" id="page-equipment">
+        <div class="section-intro"><div class="feature-icon green">▱</div><div><h2>ประเมินความจุอุปกรณ์</h2><p>แนบภาพภาชนะหรืออุปกรณ์ เพื่อช่วยระบุชนิด รูปทรง และประเมินปริมาตร</p></div></div>
+        <div class="notice warning"><b>สำคัญ: ต้องมีสเกลอ้างอิง</b><span>ภาพถ่ายอย่างเดียวมักบอกขนาดจริงไม่ได้ ควรถ่ายพร้อมไม้บรรทัด/สายวัด และถ่ายทั้งด้านบนกับด้านข้าง หากระบบยังไม่มั่นใจ จะขอภาพหรือข้อมูลเพิ่มแทนการเดาตัวเลข</span></div>
+        <div class="form-panel"><form id="equipmentForm"><label>ภาพอุปกรณ์ (เลือกได้สูงสุด 8 ภาพ) <span class="required">*</span></label><label class="upload-box" for="equipmentFiles"><div class="upload-symbol">▧</div><b>คลิกเพื่อเพิ่มภาพอุปกรณ์</b><span>JPG, PNG หรือ WEBP · ไม่เกิน 15 MB ต่อภาพ</span><input id="equipmentFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required hidden/></label><div id="equipmentPreview" class="preview-list"></div><label>ขนาดหรือสเกลอ้างอิงที่ทราบ</label><textarea name="known_dimensions" rows="2" placeholder="เช่น กว้างด้านใน 12 ซม. สูงด้านใน 8 ซม. / มีไม้บรรทัดวางข้างภาชนะในภาพ"></textarea><label>รายละเอียดอุปกรณ์</label><input name="description" placeholder="เช่น แก้วทรงกระบอก หม้อสเตนเลส กล่องอาหารทรงสี่เหลี่ยม"/><div class="photo-guide"><b>ภาพที่ช่วยให้ประเมินได้ดีขึ้น</b><div><span>01</span> ภาพมองจากด้านบน ให้เห็นขอบและช่องด้านใน</div><div><span>02</span> ภาพด้านข้าง ให้เห็นความสูงและรูปทรง</div><div><span>03</span> ภาพพร้อมไม้บรรทัดหน่วยเซนติเมตร</div></div><button class="primary-btn" type="submit">▱ ประเมินความจุ <span>→</span></button></form></div>
+        <div id="equipmentResult" class="result-wrap hidden"></div>
+      </section>
+
+      <section class="page" id="page-recipes">
+        <div class="section-intro"><div class="feature-icon orange">▤</div><div><h2>คลังสูตรอาหาร</h2><p>บันทึกสูตรของคุณไว้ในฐานข้อมูล และเรียกดูได้ภายหลัง</p></div><button class="outline-btn" id="showRecipeForm">＋ เพิ่มสูตร</button></div>
+        <div id="recipeFormWrap" class="form-panel hidden"><form id="recipeForm"><label>ชื่อสูตร <span class="required">*</span></label><input name="name" required placeholder="เช่น น้ำสลัดงาคั่ว"/><label>วัตถุดิบและปริมาณ <span class="required">*</span></label><textarea name="ingredients" rows="4" required placeholder="รายการวัตถุดิบ"></textarea><label>วิธีทำ</label><textarea name="instructions" rows="3" placeholder="ขั้นตอนการทำ"></textarea><label>หมายเหตุ</label><input name="notes" placeholder="เช่น ปรับหวานน้อยลงได้"/><div class="button-row"><button class="primary-btn" type="submit">บันทึกสูตร <span>→</span></button><button class="outline-btn" type="button" id="cancelRecipe">ยกเลิก</button></div></form></div>
+        <div class="recipe-grid" id="recipeList"></div>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="section-intro"><div class="feature-icon purple">◷</div><div><h2>ประวัติการวิเคราะห์</h2><p>รายการวิเคราะห์และแชตที่บันทึกไว้ในเครื่องนี้</p></div><button class="outline-btn" id="refreshHistory">↻ รีเฟรช</button></div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+      <footer>GoodFood · AI-powered kitchen workspace <span>ผลวิเคราะห์เป็นข้อมูลช่วยตัดสินใจ ควรตรวจสอบก่อนนำไปใช้จริง</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="loading-overlay hidden" id="loading"><div class="loader-card"><div class="loader"></div><b id="loadingText">กำลังวิเคราะห์ข้อมูล…</b><small>อาจใช้เวลาสักครู่</small></div></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

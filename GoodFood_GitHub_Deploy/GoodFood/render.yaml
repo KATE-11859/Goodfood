@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: goodfood
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-5.5
+      - key: GOODFOOD_REQUIRE_AUTH
+        value: "true"
+      - key: GOODFOOD_USERNAME
+        value: goodfood
+      - key: GOODFOOD_PASSWORD
+        sync: false
